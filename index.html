@@ -1,0 +1,59 @@
+<!-- زر القائمة -->
+<div id="menuBtn" onclick="toggleMenu()">☰</div>
+
+<!-- القائمة الجانبية -->
+<div id="sideMenu">
+  <h3>SALAHELDIN</h3>
+  <a onclick="openSection('capitalSec')">💰 رأس المال</a>
+  <a onclick="openSection('addSec')">➕ إضافة صفقة</a>
+  <a onclick="openSection('statsSec')">📊 الإحصائيات</a>
+  <a onclick="openSection('chartSec')">📈 الشارت</a>
+  <a onclick="openSection('tableSec')">📋 الصفقات</a>
+</div>#menuBtn{
+position:fixed;top:15px;right:15px;
+font-size:28px;cursor:pointer;
+z-index:1001;color:#fff
+}
+
+#sideMenu{
+position:fixed;top:0;right:-260px;
+width:260px;height:100%;
+background:#0f0f12;
+border-left:1px solid var(--border);
+padding:20px;
+transition:.3s;
+z-index:1000
+}
+
+#sideMenu.open{right:0}
+
+#sideMenu h3{margin-top:0}
+#sideMenu a{
+display:block;
+padding:12px;
+margin-bottom:5px;
+border-radius:8px;
+cursor:pointer;
+background:#18181b
+}<div class="card section" id="capitalSec">
+<!-- محتوى رأس المال -->
+</div><div class="card section" id="addSec">
+<!-- محتوى إضافة الصفقة -->
+</div><div class="card section" id="statsSec">
+<!-- الإحصائيات -->
+</div><div class="card section" id="chartSec">
+<!-- الشارت -->
+</div><div class="card section" id="tableSec">
+<!-- الجدول -->
+</div><script>
+function toggleMenu(){
+sideMenu.classList.toggle('open');
+}
+
+function openSection(id){
+document.querySelectorAll('.section')
+.forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+toggleMenu();
+}
+</script>
